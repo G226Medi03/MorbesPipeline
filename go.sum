@@ -1,9 +1,9 @@
-github.com/G226Medi03/MedicalEntity v0.21.0 h1:qgztPJcM6Hya58HKBjt8zdI5XL8Ds3BHpTzkz+qRs64=
-github.com/G226Medi03/MedicalEntity v0.21.0/go.mod h1:9jaHIPFCGEqghJxyXv1f3996m4CUhLQpIspobG0XORU=
-github.com/G226Medi03/MedicalEntityParser v0.8.1 h1:GBxJPbK5CmsgQUQuGNGkGBg/MYwT+RN8d36NNxdlxeE=
-github.com/G226Medi03/MedicalEntityParser v0.8.1/go.mod h1:lgdPQwiFGt4FPEPccnFtgV8nehp4K6K/em7dXX+KxjQ=
-github.com/G226Medi03/MedicalEntityRepository v0.20.1 h1:7M2R2G1+FXyynPVHB7ELuJ0VDLHXpgx76czVLK8CQPQ=
-github.com/G226Medi03/MedicalEntityRepository v0.20.1/go.mod h1:o2JDlWQDRvza7aQ50JMb1fqlt6DSnDu2KVvbK2NpCMY=
+github.com/G226Medi03/MedicalEntity v0.21.1-0.20261129071442-24f4f6c6114c h1:ABv81xKp3phyNW68pQtZzs+L3X3e9EgTWDxhNoOMg7Y=
+github.com/G226Medi03/MedicalEntity v0.21.1-0.20261129071442-24f4f6c6114c/go.mod h1:9jaHIPFCGEqghJxyXv1f3996m4CUhLQpIspobG0XORU=
+github.com/G226Medi03/MedicalEntityParser v0.8.2-0.20261129071625-4b162ad973d6 h1:QMLhfCTYqcRu87Wu4ww+beoViUBHnXuB25UsOOCMR6o=
+github.com/G226Medi03/MedicalEntityParser v0.8.2-0.20261129071625-4b162ad973d6/go.mod h1:mMxTHw93Lu9KJ54dhiai/EsvPbkfJTdJjuXAbn5RELM=
+github.com/G226Medi03/MedicalEntityRepository v0.20.2-0.20261129071642-2ab335cff5fb h1:TgwRiEZwl7g5pSdoLSErAXL4soMobaCmHWyI2FRfhb4=
+github.com/G226Medi03/MedicalEntityRepository v0.20.2-0.20261129071642-2ab335cff5fb/go.mod h1:3FFVyymoceguAX5qQ3K7Gwrrg7UzNnsiJsQazpDVIYo=
 github.com/G226Medi03/MorbesLLMService v0.18.4 h1:iXa197Eg1/G5T6wKs4tQDJQxvKWQvBznpMtg34jmxKA=
 github.com/G226Medi03/MorbesLLMService v0.18.4/go.mod h1:gYI6qabD2mAUG6FHsxt+WiIGOkCXXk003GOzRb/ej3I=
 github.com/G226Medi03/PipeLineCore v0.1.1-0.20261116143831-62093f9a17d1 h1:uUJ6yJRAMic/bUfRQmRinKrjHXAkuC2GRrl71p9yqbM=
