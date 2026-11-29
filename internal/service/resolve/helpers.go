@@ -21,8 +21,6 @@ func Actor(draft llmdto.ActorItem) (repo.IEActor, error) {
 		return repo.NewFood(name), nil
 	case repo.ActorKindPatientAction:
 		return repo.NewPatientAction(repo.EPatientAction(name)), nil
-	case repo.ActorKindProcedure:
-		return repo.NewActorProcedure(name), nil
 	default:
 		return repo.NewUnknownActor(name), nil
 	}
