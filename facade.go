@@ -41,6 +41,7 @@ type (
 	DisablePatientAction    = repo.DisablePatientAction
 	EPatientAction          = repo.EPatientAction
 	Surgery                 = repo.Surgery
+	StopMedication          = repo.StopMedication
 	Transplant              = repo.Transplant
 	UnknownActor            = repo.UnknownActor
 	UnknownMedicalProcedure = repo.UnknownMedicalProcedure
