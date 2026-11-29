@@ -3,9 +3,9 @@ module github.com/G226Medi03/MorbesPipeline
 go 1.26.0
 
 require (
-	github.com/G226Medi03/MedicalEntityParser v0.8.2-0.20261129071625-4b162ad973d6
-	github.com/G226Medi03/MedicalEntityRepository v0.20.2-0.20261129071642-2ab335cff5fb
-	github.com/G226Medi03/MorbesLLMService v0.18.4
+	github.com/G226Medi03/MedicalEntityParser v0.8.2-0.20261129132625-13172d771952
+	github.com/G226Medi03/MedicalEntityRepository v0.20.2-0.20261129132643-2f00d664674a
+	github.com/G226Medi03/MorbesLLMService v0.21.1-0.20261129132708-81613f032fec
 	github.com/G226Medi03/PipeLineCore v0.1.1-0.20261116143831-62093f9a17d1
 	github.com/G226Medi03/SQLCore v0.2.0
 	github.com/G226Medi03/SourceEntity v0.4.1
@@ -16,7 +16,7 @@ require (
 )
 
 require (
-	github.com/G226Medi03/MedicalEntity v0.21.1-0.20261129071442-24f4f6c6114c // indirect
+	github.com/G226Medi03/MedicalEntity v0.21.1-0.20261129132550-f675862c1c9d // indirect
 	github.com/G226Medi03/go-duration v0.1.0 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
