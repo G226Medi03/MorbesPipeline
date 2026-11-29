@@ -26,6 +26,7 @@ func Run(ctx context.Context, st *store.StoreContainer, state State) error {
 		transplantRejectionRule,
 		increasedIndexActionRule,
 		causeStatusResultRule,
+		infuseMaterialActionRule,
 	}
 	for _, rule := range rules {
 		if err := rule(st, entityStore, state, state.Statuses, state.Actions); err != nil {
@@ -292,6 +293,86 @@ func causeStatusResultRule(
 		}
 	}
 	return nil
+}
+
+const infuseMaterialActionPostprocessor = "infuse_material_action"
+
+// infuseMaterialActionRule keeps an Infuse procedure action and its Material
+// actor action in sync. Only effect-like actions are propagated; CauseStatus
+// actions stay status-scoped.
+func infuseMaterialActionRule(
+	st *store.StoreContainer,
+	entityStore *repo.Store,
+	state State,
+	_ []repo.IEStatus,
+	actions []repo.IEAction,
+) error {
+	for index, action := range actions {
+		cause, ok := action.(repo.CauseStatus)
+		if !ok {
+			continue
+		}
+		received, ok := cause.Status.(repo.ReceivedMedicalProcedure)
+		if !ok {
+			continue
+		}
+		infuse, ok := received.MedicalProcedure.(repo.Infuse)
+		if !ok || infuse.Material == nil {
+			continue
+		}
+		sourceID := sourceForAction(state, index)
+		if sourceID.ToI64() <= 0 {
+			continue
+		}
+		if _, err := entityStore.InsertProcedure(infuse, nil, []source.SourceId{sourceID}); err != nil {
+			return err
+		}
+		if _, err := entityStore.InsertActor(infuse.Material, nil, []source.SourceId{sourceID}); err != nil {
+			return err
+		}
+
+		materialActions, err := entityStore.ActorActions(infuse.Material)
+		if err != nil {
+			return err
+		}
+		for _, link := range materialActions {
+			if !infuseMaterialActionAllowed(link.Action) {
+				continue
+			}
+			if _, err := ensureAction(st, entityStore, infuseMaterialActionPostprocessor, link.Action, sourceID); err != nil {
+				return err
+			}
+			if err := entityStore.LinkProcedureAction(infuse, link.Action, sourceID); err != nil {
+				return err
+			}
+		}
+
+		procedureActions, err := entityStore.ProcedureActions(infuse)
+		if err != nil {
+			return err
+		}
+		for _, link := range procedureActions {
+			if !infuseMaterialActionAllowed(link.Action) {
+				continue
+			}
+			if _, err := ensureAction(st, entityStore, infuseMaterialActionPostprocessor, link.Action, sourceID); err != nil {
+				return err
+			}
+			if err := entityStore.LinkActorAction(infuse.Material, link.Action, sourceID); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+func infuseMaterialActionAllowed(action repo.IEAction) bool {
+	switch action.(type) {
+	case repo.Relax, repo.Block, repo.StimulatePatientAction:
+		return true
+	default:
+		return false
+	}
 }
 
 // State is the typed postprocess input owned by the current case.
