@@ -1,6 +1,7 @@
 package morbes_pipeline
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -103,7 +104,14 @@ type (
 	Logging = logconfig.Logging
 
 	CauseTraceResult = cause.CauseTraceResult
+	TraceCandidate   = cause.Candidate
 )
+
+// TraceStatuses runs causal tracing against the supplied live entity store.
+// MCP evaluation uses this instead of replaying a stored target-case trace.
+func TraceStatuses(ctx context.Context, store *repo.Store, statuses []repo.IEStatus, maxDepth int) ([]cause.Candidate, error) {
+	return cause.New_Service(store).TraceContext(ctx, statuses, maxDepth)
+}
 
 const (
 	QuestionTypeCause        = solve.QuestionTypeCause

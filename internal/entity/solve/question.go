@@ -11,6 +11,11 @@ type QuestionInput struct {
 	Problem     string
 	Answer      string
 	Explanation string
+	// SkipExplain marks question-only extraction where Problem is supplied but
+	// no answer/explanation exists. The explain node records an empty
+	// explanation instead of calling the solver or duplicating Problem into
+	// Explanation.
+	SkipExplain bool
 	SourceID    source.SourceId
 }
 

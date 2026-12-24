@@ -118,6 +118,7 @@ func (self *Service) caseLoadNode(ctx context.Context, state *core.State) error 
 		return fmt.Errorf("solve case 를 찾지 못했습니다: %s", caseID)
 	}
 	documentOnly := false
+	skipExplain := false
 	if self.document_store != nil && item.ExamQuestionID > 0 {
 		document, documentFound, documentErr := self.document_store.GetDocument(ctx, item.ExamQuestionID)
 		if documentErr != nil {
@@ -141,6 +142,7 @@ func (self *Service) caseLoadNode(ctx context.Context, state *core.State) error 
 		item.Problem = question.Problem
 		item.Answer = question.Answer
 		item.Explanation = question.Explanation
+		skipExplain = question.SkipExplain
 	}
 	prompts, err := self.load_prompts()
 	if err != nil {
@@ -162,7 +164,7 @@ func (self *Service) caseLoadNode(ctx context.Context, state *core.State) error 
 	if err := self.store.SetRunning(caseID); err != nil {
 		return err
 	}
-	state.Set(solveStateSlot, &pipelineState{Case: item, DocumentOnly: documentOnly, Prompts: prompts})
+	state.Set(solveStateSlot, &pipelineState{Case: item, DocumentOnly: documentOnly, SkipExplain: skipExplain, Prompts: prompts})
 	return nil
 }
 
@@ -174,7 +176,7 @@ func (self *Service) caseExplainNode(ctx context.Context, state *core.State) err
 	if fromNode != "" && StepSeq(fromNode) > StepSeq(NodeExplain) {
 		return self.load_explain(id, solve)
 	}
-	if solve.DocumentOnly {
+	if solve.DocumentOnly || solve.SkipExplain {
 		if err := self.record_provided_explanation(id, solve); err != nil {
 			_ = self.store.SetFailed(id, err)
 			return err
