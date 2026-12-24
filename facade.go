@@ -52,6 +52,8 @@ type (
 	QuestionType  = solve.QuestionType
 	QuestionInput = solve.QuestionInput
 	QuestionStore = solve.QuestionStore
+	DocumentInput = solve.DocumentInput
+	DocumentStore = solve.DocumentStore
 	AnswerCheck   = solve.AnswerCheck
 
 	MedicalProcedureOption = repo.MedicalProcedureOption

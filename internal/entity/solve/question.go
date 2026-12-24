@@ -18,3 +18,16 @@ type QuestionInput struct {
 type QuestionStore interface {
 	GetQuestion(ctx context.Context, id int64) (QuestionInput, bool, error)
 }
+
+// DocumentInput is a non-exam document payload (for example a textbook OCR
+// page) used by the graph extraction pipeline. It intentionally has no
+// Answer/Explanation fields; text is supplied once as document content.
+type DocumentInput struct {
+	Text     string
+	SourceID source.SourceId
+}
+
+// DocumentStore is the document port used by document-mode graph extraction.
+type DocumentStore interface {
+	GetDocument(ctx context.Context, id int64) (DocumentInput, bool, error)
+}

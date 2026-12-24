@@ -117,7 +117,20 @@ func (self *Service) caseLoadNode(ctx context.Context, state *core.State) error 
 	if !found {
 		return fmt.Errorf("solve case 를 찾지 못했습니다: %s", caseID)
 	}
-	if item.ExamQuestionID > 0 {
+	documentOnly := false
+	if self.document_store != nil && item.ExamQuestionID > 0 {
+		document, documentFound, documentErr := self.document_store.GetDocument(ctx, item.ExamQuestionID)
+		if documentErr != nil {
+			return documentErr
+		}
+		if !documentFound {
+			return fmt.Errorf("textbook document 을 찾지 못했습니다: %d", item.ExamQuestionID)
+		}
+		item.Problem = document.Text
+		item.Answer = ""
+		item.Explanation = ""
+		documentOnly = true
+	} else if item.ExamQuestionID > 0 {
 		question, questionFound, questionErr := self.question_store.GetQuestion(ctx, item.ExamQuestionID)
 		if questionErr != nil {
 			return questionErr
@@ -149,7 +162,7 @@ func (self *Service) caseLoadNode(ctx context.Context, state *core.State) error 
 	if err := self.store.SetRunning(caseID); err != nil {
 		return err
 	}
-	state.Set(solveStateSlot, &pipelineState{Case: item, Prompts: prompts})
+	state.Set(solveStateSlot, &pipelineState{Case: item, DocumentOnly: documentOnly, Prompts: prompts})
 	return nil
 }
 
@@ -160,6 +173,13 @@ func (self *Service) caseExplainNode(ctx context.Context, state *core.State) err
 	}
 	if fromNode != "" && StepSeq(fromNode) > StepSeq(NodeExplain) {
 		return self.load_explain(id, solve)
+	}
+	if solve.DocumentOnly {
+		if err := self.record_provided_explanation(id, solve); err != nil {
+			_ = self.store.SetFailed(id, err)
+			return err
+		}
+		return nil
 	}
 	if strings.TrimSpace(solve.Case.Explanation) != "" {
 		if err := self.record_provided_explanation(id, solve); err != nil {

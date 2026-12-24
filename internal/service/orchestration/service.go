@@ -21,6 +21,7 @@ type Dependencies struct {
 	ExtractLLM *cllmcall.Client
 
 	QuestionStore QuestionStore
+	DocumentStore DocumentStore
 }
 
 type Service struct {
@@ -29,6 +30,7 @@ type Service struct {
 	llm            *morbesllm.Service
 	llmExtraction  *morbesllm.ExtractionRunner
 	question_store QuestionStore
+	document_store DocumentStore
 
 	replay_live        *cllmcall.Client
 	replay_live_stages map[string]bool
@@ -68,8 +70,8 @@ func New_Service(ctx context.Context, deps Dependencies) (*Service, error) {
 	if deps.Store == nil {
 		return nil, errors.New("store is required")
 	}
-	if deps.QuestionStore == nil {
-		return nil, errors.New("question store is required")
+	if deps.QuestionStore == nil && deps.DocumentStore == nil {
+		return nil, errors.New("question store or document store is required")
 	}
 	llmService := deps.LLM
 	if llmService == nil {
@@ -97,6 +99,7 @@ func New_Service(ctx context.Context, deps Dependencies) (*Service, error) {
 		store:          deps.Store,
 		llm:            llmService,
 		question_store: deps.QuestionStore,
+		document_store: deps.DocumentStore,
 	}
 	service.llmExtraction = morbesllm.NewExtractionRunner(llmService, extractionCallRecorder{service: service})
 	return service, nil

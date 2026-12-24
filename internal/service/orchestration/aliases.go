@@ -13,6 +13,8 @@ type (
 	LLMCallInput  = model.LLMCallInput
 	QuestionInput = solve.QuestionInput
 	QuestionStore = solve.QuestionStore
+	DocumentInput = solve.DocumentInput
+	DocumentStore = solve.DocumentStore
 
 	MedicalProcedureOptionGraph      = solve.MedicalProcedureOptionGraph
 	MedicalProcedureOptionGraphItem  = solve.MedicalProcedureOptionGraphItem

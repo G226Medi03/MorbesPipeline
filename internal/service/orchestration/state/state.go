@@ -14,6 +14,7 @@ type Case = solve.Case
 
 type State struct {
 	Case                Case
+	DocumentOnly        bool
 	Prompts             prompt.Set
 	QuestionType        solve.QuestionType
 	Explanation         string
