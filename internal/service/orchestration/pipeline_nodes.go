@@ -130,6 +130,9 @@ func (self *Service) caseLoadNode(ctx context.Context, state *core.State) error 
 		item.Problem = document.Text
 		item.Answer = ""
 		item.Explanation = ""
+		if document.SourceID.ToI64() > 0 {
+			item.SourceID = document.SourceID
+		}
 		documentOnly = true
 	} else if item.ExamQuestionID > 0 {
 		question, questionFound, questionErr := self.question_store.GetQuestion(ctx, item.ExamQuestionID)
